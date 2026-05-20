@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafbfc;
+  --foreground: #0f172a;
+  --primary: #1a1a2e;
+  --accent: #4f46e5;
+  --accent-light: rgba(79, 70, 229, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), sans-serif;
+}
+
+body {
+  background: #fafbfc;
+  color: #334155;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- ENTERPRISE CLASS SAAS PANEL --- */
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(26, 26, 46, 0.06);
+  box-shadow: 
+    0 4px 6px -1px rgba(26, 26, 46, 0.01), 
+    0 10px 30px -10px rgba(26, 26, 46, 0.04), 
+    0 1px 3px rgba(26, 26, 46, 0.01);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(79, 70, 229, 0.2);
+  box-shadow: 
+    0 20px 40px -15px rgba(79, 70, 229, 0.08),
+    0 1px 3px rgba(79, 70, 229, 0.02);
+  transform: translateY(-2px);
+}
+
+/* Dynamic Gradient Borders for Pro Cards */
+.gradient-border-pro {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) padding-box,
+              linear-gradient(135deg, #4f46e5, #818cf8, #f43f5e) border-box;
+  border: 2.5px solid transparent;
+  box-shadow: 0 15px 35px -10px rgba(79, 70, 229, 0.12);
+}
+
+/* --- PREMIUM UTILITIES --- */
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(79, 70, 229, 0.04) 1.2px, transparent 1.2px);
+}
+
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(79, 70, 229, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.012) 1px, transparent 1px);
+}
+
+/* Smooth custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.12);
+  border-radius: 99px;
+  transition: all 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.3);
+}
+
+/* UI MICRO-INTERACTIONS & SHAKES */
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.35; }
+  50% { transform: scale(1.04); opacity: 0.7; }
+  100% { transform: scale(0.96); opacity: 0.35; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Clean Button Ripple Effects */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.4s ease-out, height 0.4s ease-out, opacity 0.5s ease-out;
+  pointer-events: none;
+}
+.btn-ripple:active::after {
+  width: 250px;
+  height: 250px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Linear/Vercel Page Progress Animation */
+@keyframes loading-progress {
+  0% { left: -100%; width: 50%; }
+  50% { left: 0%; width: 75%; }
+  100% { left: 100%; width: 100%; }
+}
+
+.animate-loading-bar {
+  animation: loading-progress 2.5s infinite linear;
+}
